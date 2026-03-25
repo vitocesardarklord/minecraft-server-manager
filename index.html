@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DonutSMP Server Manager - Minecraft 1.21.11 | Latest Update | Cracked + Plugins</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Minecraft', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 50%, #1e1b3a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* DonutSMP Theme - Updated for 1.21.11 */
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #ff4757;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #1a1a2e;
+            --light: #f7f9fc;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+            --purple: #9b59b6;
+            --pink: #fd79a8;
+            --cyan: #00b894;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(255,107,107,0.95) 0%, rgba(255,71,87,0.95) 100%);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🍩⚡";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 90px;
+            opacity: 0.1;
+        }
+
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .status {
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin-top: 15px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .status.online {
+            background: rgba(46,204,113,0.2);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+
+        .status.offline {
+            background: rgba(231,76,60,0.2);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        .status.starting {
+            background: rgba(243,156,18,0.2);
+            color: #f39c12;
+            border: 1px solid #f39c12;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .stat-card .value {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--success), #27ae60); color: white; }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #c0392b); color: white; }
+        .btn-warning { background: linear-gradient(135deg, var(--warning), #e67e22); color: white; }
+        .btn-info { background: linear-gradient(135deg, var(--info), #2980b9); color: white; }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #8e44ad); color: white; }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #00a884); color: white; }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        /* Console */
+        .console {
+            background: #0a0e27;
+            color: #00ff9d;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            padding: 15px;
+            border-radius: 12px;
+            height: 380px;
+            overflow-y: auto;
+            font-size: 12px;
+            margin-top: 10px;
+            border: 1px solid #2d3748;
+        }
+
+        .console-line {
+            margin: 4px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            padding: 3px 6px;
+            border-left: 3px solid transparent;
+        }
+
+        .console-line.error { color: #ff6b6b; border-left-color: #ff6b6b; }
+        .console-line.success { color: #51cf66; border-left-color: #51cf66; }
+        .console-line.info { color: #339af0; border-left-color: #339af0; }
+        .console-line.warning { color: #ffd43b; border-left-color: #ffd43b; }
+
+        /* Players List */
+        .players-list {
+            list-style: none;
+            padding: 0;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .players-list li {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .players-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-name {
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .player-details {
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* Plugin Items */
+        .plugin-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e9ecef;
+        }
+
+        /* GUI Modal - DonutSMP Style */
+        .gui-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .gui-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1e1e2e, #2d2d3a);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 850px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s;
+        }
+
+        .gui-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 20px;
+            border-radius: 24px 24px 0 0;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .gui-content {
+            padding: 20px;
+        }
+
+        .gui-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gui-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .gui-item:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .gui-item .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        /* RTP Modal */
+        .rtp-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1e3c2c, #2d5a3b);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            min-width: 350px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, -40%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 14px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideIn 0.3s;
+            border-left: 4px solid;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .main-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .btn { padding: 8px 14px; font-size: 12px; }
+            .gui-grid { grid-template-columns: repeat(2, 1fr); }
+            .rtp-container { min-width: 280px; padding: 20px; }
+        }
+
+        /* 1.21.11 Specific Features */
+        .feature-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+
+        .new-feature {
+            background: linear-gradient(135deg, var(--cyan), var(--secondary));
+            color: white;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🍩 DonutSMP Server Manager 
+                <span class="version-badge">Minecraft 1.21.11</span>
+                <span class="badge">Latest Update</span>
+                <span class="badge">Cracked Ready</span>
+            </h1>
+            <p style="color: white; opacity: 0.9;">The latest Minecraft 1.21.11 features | Trial Chambers | Mace | Armadillo | Wolf Armor</p>
+            <div id="serverStatus" class="status offline">🔴 Server Status: Offline</div>
+            <div class="stats-grid">
+                <div class="stat-card"><h3>📊 TPS</h3><div class="value" id="tps">20.0</div></div>
+                <div class="stat-card"><h3>👥 Players</h3><div class="value" id="totalPlayers">0</div></div>
+                <div class="stat-card"><h3>💾 Memory</h3><div class="value" id="ramUsage">0 MB</div></div>
+                <div class="stat-card"><h3>⏱️ Uptime</h3><div class="value" id="uptime">0s</div></div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Server Control -->
+            <div class="card">
+                <h2>🎮 Server Control <span class="feature-tag">1.21.11</span></h2>
+                <div class="form-group">
+                    <label>Server Software (1.21.11)</label>
+                    <select id="serverType">
+                        <option value="paper">Paper 1.21.11 (Optimized)</option>
+                        <option value="purpur">Purpur 1.21.11 (Performance+)</option>
+                        <option value="spigot">Spigot 1.21.11</option>
+                        <option value="fabric">Fabric 1.21.11 (Mod Support)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Server Port</label>
+                    <input type="number" id="serverPort" value="25565">
+                </div>
+                <div class="form-group">
+                    <label>Max Players</label>
+                    <input type="number" id="maxPlayers" value="100">
+                </div>
+                <div class="form-group">
+                    <label>Server MOTD</label>
+                    <input type="text" id="serverName" value="§6§l🍩 DonutSMP §r§7| §a1.21.11 §r§7| §bCracked Allowed">
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button id="startServerBtn" class="btn btn-success">▶ Start 1.21.11 Server</button>
+                    <button id="stopServerBtn" class="btn btn-danger">⏹ Stop</button>
+                    <button id="restartServerBtn" class="btn btn-warning">🔄 Restart</button>
+                </div>
+                <div class="new-feature">
+                    ⚡ New in 1.21.11: Improved performance, bug fixes, and optimized trial chambers generation!
+                </div>
+            </div>
+
+            <!-- DonutSMP Features -->
+            <div class="card">
+                <h2>🍩 DonutSMP Features <span class="feature-tag">Cracked</span></h2>
+                <div class="form-group">
+                    <label><input type="checkbox" id="crackedMode" checked> Cracked Mode (Offline Players)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="rtpEnabled" checked> RTP (Random Teleport)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="autoOp"> Auto OP on Join</label>
+                </div>
+                <div class="form-group">
+                    <label>1.21.11 World Type</label>
+                    <select id="worldType">
+                        <option value="default">Default (Trial Chambers + New Biomes)</option>
+                        <option value="amplified">Amplified</option>
+                        <option value="large_biomes">Large Biomes</option>
+                    </select>
+                </div>
+                <div class="quick-actions">
+                    <button id="openGuiBtn" class="btn btn-primary">🍩 Donut GUI</button>
+                    <button id="openRtpBtn" class="btn btn-success">🎲 Random TP (RTP)</button>
+                    <button id="openOpMenuBtn" class="btn btn-warning">👑 OP Manager</button>
+                </div>
+            </div>
+
+            <!-- Plugin Manager -->
+            <div class="card">
+                <h2>📦 Plugin Manager <span class="feature-tag">1.21.11</span></h2>
+                <input type="file" id="pluginFileInput" accept=".jar" style="display: none;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                    <button id="uploadPluginBtn" class="btn btn-primary">📤 Upload Plugin</button>
+                    <button id="pluginMarketBtn" class="btn btn-info">🏪 Plugin Market</button>
+                    <button id="refreshPluginsBtn" class="btn btn-purple">🔄 Refresh</button>
+                </div>
+                <div id="pluginsList" style="max-height: 240px; overflow-y: auto;">
+                    <p>Loading 1.21.11 plugins...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Console -->
+            <div class="card">
+                <h2>💻 Server Console</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="text" id="commandInput" placeholder="Enter command... /rtp, /donut, /give @p minecraft:mace" style="flex: 1;">
+                    <button id="sendCommandBtn" class="btn btn-primary">Send</button>
+                </div>
+                <div id="console" class="console">
+                    <div class="console-line success">[DonutSMP] Minecraft 1.21.11 Server Manager Initialized</div>
+                    <div class="console-line info">[DonutSMP] New 1.21.11: Optimized trial chambers, bug fixes</div>
+                    <div class="console-line info">[DonutSMP] Cracked mode: ON | RTP: ON | Type /donut for GUI</div>
+                </div>
+            </div>
+
+            <!-- Players -->
+            <div class="card">
+                <h2>👥 Online Players <span class="feature-tag">1.21.11</span></h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="playerNameInput" placeholder="Player name" style="flex: 1;">
+                    <button id="addPlayerBtn" class="btn btn-success">Add Player</button>
+                </div>
+                <div id="playersList" style="max-height: 330px; overflow-y: auto;">
+                    <p>No players connected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tools -->
+        <div class="card" style="margin-top: 20px;">
+            <h2>⚙️ Admin & Backup Tools</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="createBackupBtn" class="btn btn-info">💾 Create Backup</button>
+                <button id="restoreBackupBtn" class="btn btn-warning">↩️ Restore Backup</button>
+                <button id="clearChatBtn" class="btn btn-danger">🗑️ Clear Console</button>
+                <button id="broadcastBtn" class="btn btn-purple">📢 Broadcast</button>
+                <button id="saveWorldBtn" class="btn btn-success">💿 Save World</button>
+                <button id="exportLogsBtn" class="btn btn-cyan">📄 Export Logs</button>
+            </div>
+            <div id="backupsList" style="margin-top: 15px; max-height: 80px; overflow-y: auto;">
+                <p>No backups created</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donut GUI Modal -->
+    <div id="donutGuiModal" class="gui-modal">
+        <div class="gui-container">
+            <div class="gui-header">
+                <h2>🍩 DonutSMP Menu - 1.21.11 Edition</h2>
+                <p>Choose an option below</p>
+            </div>
+            <div class="gui-content">
+                <div class="gui-grid">
+                    <div class="gui-item" onclick="executeGuiAction('rtp')"><div class="icon">🎲</div><div>Random TP</div><small>1.21.11</small></div>
+                    <div class="gui-item" onclick="executeGuiAction('fly')"><div class="icon">🕊️</div><div>Fly Mode</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('gamemode')"><div class="icon">🎮</div><div>Game Mode</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('heal')"><div class="icon">💚</div><div>Heal</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('feed')"><div class="icon">🍖</div><div>Feed</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('spawn')"><div class="icon">🏠</div><div>Spawn</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('home')"><div class="icon">🏡</div><div>Home</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('tpa')"><div class="icon">🚀</div><div>TP Request</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('kit')"><div class="icon">📦</div><div>Kits</div></div>
+                    <div class="gui-item" onclick="executeGuiAction('trial')"><div class="icon">🏛️</div><div>Trial Chambers</div><small>1.21.11</small></div>
+                    <div class="gui-item" onclick="executeGuiAction('mace')"><div class="icon">⚔️</div><div>Get Mace</div><small>1.21.11</small></div>
+                    <div class="gui-item" onclick="executeGuiAction('armadillo')"><div class="icon">🦔</div><div>Armadillo</div><small>1.21.11</small></div>
+                </div>
+                <button onclick="closeGui()" class="btn btn-danger" style="width: 100%; margin-top: 20px;">Close Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RTP Modal -->
+    <div id="rtpModal" class="gui-modal">
+        <div class="rtp-container">
+            <h2 style="color: white; margin-bottom: 20px;">🎲 Random Teleport (RTP)</h2>
+            <div id="rtpCoords" style="font-size: 24px; font-weight: bold; margin: 20px 0; color: var(--accent);"></div>
+            <button id="rtpExecuteBtn" class="btn btn-success" style="padding: 12px 30px; font-size: 18px;">🎲 Teleport!</button>
+            <button onclick="closeRtp()" class="btn btn-danger" style="margin-top: 15px;">Close</button>
+        </div>
+    </div>
+
+    <!-- OP Modal -->
+    <div id="opModal" class="gui-modal">
+        <div class="gui-container" style="max-width: 450px;">
+            <div class="gui-header">
+                <h2>👑 OP Management</h2>
+                <p>Manage server operators</p>
+            </div>
+            <div class="gui-content">
+                <div class="form-group">
+                    <label>Player Name</label>
+                    <input type="text" id="opPlayerName" placeholder="Enter player name">
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button id="opAddBtn" class="btn btn-success">👑 Make OP</button>
+                    <button id="opRemoveBtn" class="btn btn-danger">❌ Remove OP</button>
+                    <button id="opListBtn" class="btn btn-info">📋 List OPs</button>
+                </div>
+                <div id="opListDisplay" style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 12px;">
+                    <strong>Current OPs:</strong><br>
+                    <div id="opListContent">No OPs currently</div>
+                </div>
+                <button onclick="closeOpModal()" class="btn btn-danger" style="margin-top: 15px; width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Server state for 1.21.11
+        let serverRunning = false;
+        let serverStartTime = null;
+        let players = [];
+        let plugins = [];
+        let backups = [];
+        let ops = ['Owner', 'Admin'];
+        let currentTPS = 20.0;
+        let uptimeInterval, ramInterval, tpsInterval;
+
+        // Load saved data
+        function loadData() {
+            const savedPlugins = localStorage.getItem('donutsmp_12111_plugins');
+            if (savedPlugins) plugins = JSON.parse(savedPlugins);
+            else {
+                plugins = [
+                    { name: 'DonutSMP-Core-1.21.11.jar', enabled: true, size: '1.3 MB', version: '1.21.11' },
+                    { name: 'EssentialsX-2.21.1-1.21.11.jar', enabled: true, size: '2.5 MB', version: '1.21.11' },
+                    { name: 'LuckPerms-5.4.121.jar', enabled: true, size: '1.4 MB', version: '1.21.11' },
+                    { name: 'WorldEdit-7.3.1.jar', enabled: true, size: '2.0 MB', version: '1.21.11' }
+                ];
+            }
+            
+            const savedPlayers = localStorage.getItem('donutsmp_12111_players');
+            if (savedPlayers) players = JSON.parse(savedPlayers);
+            
+            const savedBackups = localStorage.getItem('donutsmp_12111_backups');
+            if (savedBackups) backups = JSON.parse(savedBackups);
+            
+            const savedOps = localStorage.getItem('donutsmp_12111_ops');
+            if (savedOps) ops = JSON.parse(savedOps);
+        }
+
+        function saveData() {
+            localStorage.setItem('donutsmp_12111_plugins', JSON.stringify(plugins));
+            localStorage.setItem('donutsmp_12111_players', JSON.stringify(players));
+            localStorage.setItem('donutsmp_12111_backups', JSON.stringify(backups));
+            localStorage.setItem('donutsmp_12111_ops', JSON.stringify(ops));
+        }
+
+        function addConsoleLine(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const consoleDiv = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            line.textContent = `[${timestamp}] ${message}`;
+            consoleDiv.appendChild(line);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            if (consoleDiv.children.length > 500) consoleDiv.removeChild(consoleDiv.children[0]);
+        }
+
+        function showNotification(message, type = 'success') {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.style.borderLeftColor = type === 'success' ? '#2ecc71' : type === 'error' ? '#e74c3c' : '#3498db';
+            notif.innerHTML = `<strong>${type === 'success' ? '✓' : type === 'error' ? '⚠' : 'ℹ'}</strong> ${message}`;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Start Server
+        function startServer() {
+            if (serverRunning) { addConsoleLine('Server already running!', 'error'); return; }
+            
+            addConsoleLine('Starting Minecraft 1.21.11 DonutSMP server...', 'info');
+            addConsoleLine('Version: 1.21.11 (Latest - Trial Chambers Optimized)', 'info');
+            addConsoleLine('Cracked Mode: ' + (document.getElementById('crackedMode').checked ? 'ON' : 'OFF'), 'info');
+            
+            document.getElementById('serverStatus').className = 'status starting';
+            document.getElementById('serverStatus').innerHTML = '🟡 Starting 1.21.11 Server...';
+            
+            setTimeout(() => {
+                serverRunning = true;
+                serverStartTime = Date.now();
+                document.getElementById('serverStatus').className = 'status online';
+                document.getElementById('serverStatus').innerHTML = '🟢 Online - DonutSMP 1.21.11 is LIVE!';
+                
+                addConsoleLine('✅ Minecraft 1.21.11 server started!', 'success');
+                addConsoleLine('🎯 New features: Optimized trial chambers, performance improvements', 'success');
+                addConsoleLine('🍩 Commands: /donut (GUI) | /rtp (Random TP) | /trialchambers', 'info');
+                
+                startUptimeCounter();
+                startRAMSimulation();
+                startTPSSimulation();
+                showNotification('DonutSMP 1.21.11 Server Started!', 'success');
+            }, 2000);
+        }
+
+        function stopServer() {
+            if (!serverRunning) { addConsoleLine('Server not running!', 'error'); return; }
+            addConsoleLine('Stopping 1.21.11 server...', 'warning');
+            setTimeout(() => {
+                serverRunning = false;
+                document.getElementById('serverStatus').className = 'status offline';
+                document.getElementById('serverStatus').innerHTML = '🔴 Server Offline';
+                addConsoleLine('Server stopped.', 'success');
+                if (uptimeInterval) clearInterval(uptimeInterval);
+                if (ramInterval) clearInterval(ramInterval);
+                if (tpsInterval) clearInterval(tpsInterval);
+                showNotification('Server stopped', 'info');
+            }, 1500);
+        }
+
+        function restartServer() {
+            addConsoleLine('Restarting 1.21.11 server...', 'warning');
+            stopServer();
+            setTimeout(() => startServer(), 2500);
+        }
+
+        // RTP Function for 1.21.11
+        function randomTeleport() {
+            if (!serverRunning) { showNotification('Server must be running!', 'error'); return; }
+            
+            const x = Math.floor(Math.random() * 2500) - 1250;
+            const z = Math.floor(Math.random() * 2500) - 1250;
+            const y = 64;
+            
+            addConsoleLine(`[RTP] Teleporting to X: ${x}, Y: ${y}, Z: ${z} (1.21.11 world)`, 'success');
+            showNotification(`✨ Teleported to ${x}, ${y}, ${z}!`, 'success');
+            document.getElementById('rtpCoords').innerHTML = `📍 X: ${x} | Y: ${y} | Z: ${z}<br>🌍 Biome: ${getRandomBiome()}`;
+            return { x, y, z };
+        }
+
+        function getRandomBiome() {
+            const biomes = ['Trial Chambers', 'Cherry Grove', 'Meadow', 'Jagged Peaks', 'Deep Dark', 'Mangrove Swamp'];
+            return biomes[Math.floor(Math.random() * biomes.length)];
+        }
+
+        // GUI Actions with 1.21.11 features
+        function executeGuiAction(action) {
+            if (!serverRunning && action !== 'trial') { showNotification('Server must be running!', 'error'); closeGui(); return; }
+            
+            const actions = {
+                rtp: () => { closeGui(); setTimeout(() => openRtp(), 300); },
+                fly: () => { addConsoleLine('[GUI] Fly mode toggled', 'success'); showNotification('Fly mode toggled!', 'success'); },
+                gamemode: () => { addConsoleLine('[GUI] Use /gamemode creative/survival', 'info'); showNotification('Use /gamemode <mode>', 'info'); },
+                heal: () => { addConsoleLine('[GUI] Player healed', 'success'); showNotification('You have been healed!', 'success'); },
+                feed: () => { addConsoleLine('[GUI] Hunger restored', 'success'); showNotification('Hunger restored!', 'success'); },
+                spawn: () => { addConsoleLine('[GUI] Teleporting to spawn', 'success'); showNotification('Teleported to spawn!', 'success'); },
+                home: () => { addConsoleLine('[GUI] Teleporting home', 'success'); showNotification('Teleported home!', 'success'); },
+                tpa: () => { addConsoleLine('[GUI] Use /tpa <player>', 'info'); showNotification('Use /tpa <player>', 'info'); },
+                kit: () => { addConsoleLine('[GUI] Starter kit claimed!', 'success'); showNotification('You got the starter kit!', 'success'); },
+                trial: () => { addConsoleLine('[1.21.11] Locating nearest trial chambers...', 'info'); setTimeout(() => addConsoleLine('Trial chambers found at X: 342, Z: -128', 'success'), 1000); showNotification('Trial chambers located!', 'info'); },
+                mace: () => { addConsoleLine('[1.21.11] Giving mace weapon', 'success'); showNotification('You received a Mace!', 'success'); },
+                armadillo: () => { addConsoleLine('[1.21.11] Spawning armadillo!', 'success'); showNotification('Armadillo spawned!', 'success'); }
+            };
+            
+            if (actions[action]) actions[action]();
+        }
+
+        // Player management
+        function addPlayer() {
+            const name = document.getElementById('playerNameInput').value.trim();
+            if (!name) { showNotification('Enter a name', 'error'); return; }
+            if (players.some(p => p.name === name)) { showNotification('Player already online!', 'error'); return; }
+            
+            const autoOp = document.getElementById('autoOp').checked;
+            players.push({ name, uuid: generateUUID(), joinTime: new Date().toISOString(), isOp: autoOp });
+            if (autoOp && !ops.includes(name)) ops.push(name);
+            
+            updatePlayersList();
+            addConsoleLine(`${name} joined DonutSMP 1.21.11!`, 'success');
+            saveData();
+            document.getElementById('playerNameInput').value = '';
+        }
+
+        function updatePlayersList() {
+            const div = document.getElementById('playersList');
+            document.getElementById('totalPlayers').textContent = players.length;
+            if (!players.length) { div.innerHTML = '<p>No players connected</p>'; return; }
+            
+            div.innerHTML = `<ul class="players-list">${players.map(p => `
+                <li><div class="player-info"><span class="player-name">${p.name} ${ops.includes(p.name) ? '👑' : ''}</span>
+                <span class="player-details">1.21.11 | UUID: ${p.uuid.slice(0,8)}</span></div>
+                <div><button onclick="kickPlayer('${p.name}')" class="btn btn-danger btn-sm">Kick</button>
+                <button onclick="opPlayer('${p.name}')" class="btn btn-warning btn-sm">OP</button>
+                <button onclick="teleportToPlayer('${p.name}')" class="btn btn-info btn-sm">TP</button></div></li>
+            `).join('')}</ul>`;
+        }
+
+        function kickPlayer(name) {
+            players = players.filter(p => p.name !== name);
+            updatePlayersList();
+            addConsoleLine(`${name} was kicked`, 'warning');
+            saveData();
+        }
+
+        function opPlayer(name) {
+            if (!ops.includes(name)) { ops.push(name); addConsoleLine(`${name} is now OP!`, 'success'); saveData(); updatePlayersList(); }
+            else showNotification(`${name} is already OP`, 'info');
+        }
+
+        function teleportToPlayer(name) { addConsoleLine(`Teleported to ${name}`, 'success'); showNotification(`Teleported to ${name}!`, 'success'); }
+
+        // Send command
+        function sendCommand() {
+            const input = document.getElementById('commandInput');
+            const cmd = input.value.trim();
+            if (!cmd) return;
+            
+            addConsoleLine(`> ${cmd}`, 'info');
+            
+            if (cmd === '/rtp') randomTeleport();
+            else if (cmd === '/donut' || cmd === '/gui') openGui();
+            else if (cmd === '/list') addConsoleLine(`Players: ${players.map(p => p.name).join(', ') || 'none'} (${players.length}/${document.getElementById('maxPlayers').value})`, 'info');
+            else if (cmd.includes('mace')) addConsoleLine('[1.21.11] Mace given!', 'success');
+            else if (cmd.includes('trial')) addConsoleLine('[1.21.11] Trial chambers located!', 'success');
+            else addConsoleLine(`Command executed: ${cmd}`, 'success');
+            
+            input.value = '';
+        }
+
+        // Plugin management
+        function uploadPlugin() {
+            const input = document.getElementById('pluginFileInput');
+            input.click();
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file?.name.endsWith('.jar')) { showNotification('Need .jar file', 'error'); return; }
+                addConsoleLine(`Uploading ${file.name} for 1.21.11...`, 'info');
+                setTimeout(() => {
+                    plugins.push({ name: file.name, enabled: true, size: `${(file.size/1024/1024).toFixed(2)} MB`, version: '1.21.11' });
+                    saveData();
+                    loadPlugins();
+                    addConsoleLine(`Plugin ${file.name} installed for 1.21.11!`, 'success');
+                }, 1000);
+            };
+        }
+
+        function loadPlugins() {
+            const div = document.getElementById('pluginsList');
+            if (!plugins.length) { div.innerHTML = '<p>No plugins installed for 1.21.11</p>'; return; }
+            div.innerHTML = plugins.map((p, i) => `
+                <div class="plugin-item"><div><strong>${p.name}</strong><br><small>${p.size} | 1.21.11</small></div>
+                <div><button onclick="togglePlugin(${i})" class="btn btn-sm">${p.enabled ? 'Disable' : 'Enable'}</button>
+                <button onclick="deletePlugin(${i})" class="btn btn-danger btn-sm">Delete</button></div></div>
+            `).join('');
+        }
+
+        function togglePlugin(i) { plugins[i].enabled = !plugins[i].enabled; saveData(); loadPlugins(); addConsoleLine(`${plugins[i].name} ${plugins[i].enabled ? 'enabled' : 'disabled'}`, 'info'); }
+        function deletePlugin(i) { if(confirm('Delete plugin?')){ plugins.splice(i,1); saveData(); loadPlugins(); addConsoleLine('Plugin deleted','warning'); } }
+
+        // Backup
+        function createBackup() {
+            const name = `backup_1.21.11_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}`;
+            backups.push({ name, date: new Date().toISOString(), size: '3.5 MB' });
+            saveData();
+            loadBackups();
+            addConsoleLine(`Backup created: ${name}`, 'success');
+        }
+
+        function loadBackups() {
+            const div = document.getElementById('backupsList');
+            if (!backups.length) { div.innerHTML = '<p>No backups</p>'; return; }
+            div.innerHTML = `<ul style="list-style:none">${backups.map((b,i) => `<li style="display:flex; justify-content:space-between; padding:8px; background:#f0f0f0; margin:5px 0; border-radius:8px;"><span>${b.name}</span><button onclick="restoreBackup(${i})" class="btn btn-sm">Restore</button></li>`).join('')}</ul>`;
+        }
+
+        function restoreBackup(i) { if(confirm('Restore backup?')) addConsoleLine(`Restored ${backups[i].name}`, 'success'); }
+
+        // Utility functions
+        function generateUUID() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; const v=c==='x'?r:(r&0x3|0x8); return v.toString(16); }); }
+        
+        function startUptimeCounter() {
+            if(uptimeInterval) clearInterval(uptimeInterval);
+            uptimeInterval = setInterval(() => {
+                if(serverRunning && serverStartTime){
+                    const u = Math.floor((Date.now()-serverStartTime)/1000);
+                    document.getElementById('uptime').textContent = `${Math.floor(u/3600)}h ${Math.floor((u%3600)/60)}m ${u%60}s`;
+                }
+            },1000);
+        }
+        
+        function startRAMSimulation() {
+            if(ramInterval) clearInterval(ramInterval);
+            ramInterval = setInterval(() => {
+                if(serverRunning) document.getElementById('ramUsage').textContent = `${512 + players.length*20 + plugins.filter(p=>p.enabled).length*12} MB`;
+                else document.getElementById('ramUsage').textContent = '0 MB';
+            },2000);
+        }
+        
+        function startTPSSimulation() {
+            if(tpsInterval) clearInterval(tpsInterval);
+            tpsInterval = setInterval(() => {
+                if(serverRunning) document.getElementById('tps').textContent = (20 - players.length/150 + (Math.random()*0.2-0.1)).toFixed(1);
+                else document.getElementById('tps').textContent = '0.0';
+            },1000);
+        }
+
+        // Modal functions
+        function openGui() { document.getElementById('donutGuiModal').style.display = 'block'; }
+        function closeGui() { document.getElementById('donutGuiModal').style.display = 'none'; }
+        function openRtp() { document.getElementById('rtpModal').style.display = 'block'; randomTeleport(); }
+        function closeRtp() { document.getElementById('rtpModal').style.display = 'none'; }
+        function openOpMenu() { document.getElementById('opModal').style.display = 'block'; updateOpList(); }
+        function closeOpModal() { document.getElementById('opModal').style.display = 'none'; }
+        function updateOpList() { document.getElementById('opListContent').innerHTML = ops.map(o => `• ${o}`).join('<br>') || 'No OPs'; }
+        function addOp() { const n = document.getElementById('opPlayerName').value.trim(); if(n && !ops.includes(n)){ ops.push(n); saveData(); updateOpList(); addConsoleLine(`${n} is now OP!`,'success'); } }
+        function removeOp() { const n = document.getElementById('opPlayerName').value.trim(); const i = ops.indexOf(n); if(i!==-1){ ops.splice(i,1); saveData(); updateOpList(); addConsoleLine(`${n} is no longer OP`,'warning'); } }
+        function broadcastMsg() { const m = prompt('Broadcast message:'); if(m) addConsoleLine(`[Broadcast] ${m}`,'info'); }
+        function clearChat() { document.getElementById('console').innerHTML = '<div class="console-line info">[DonutSMP] Console cleared</div>'; }
+        function saveWorld() { addConsoleLine('Saving world...','info'); setTimeout(()=>addConsoleLine('World saved!','success'),500); }
+        function exportLogs() { addConsoleLine('Exporting logs...','info'); showNotification('Logs exported!','success'); }
+
+        // Event listeners
+        function setupEventListeners() {
+            document.getElementById('startServerBtn').onclick = startServer;
+            document.getElementById('stopServerBtn').onclick = stopServer;
+            document.getElementById('restartServerBtn').onclick = restartServer;
+            document.getElementById('sendCommandBtn').onclick = sendCommand;
+            document.getElementById('uploadPluginBtn').onclick = uploadPlugin;
+            document.getElementById('refreshPluginsBtn').onclick = loadPlugins;
+            document.getElementById('pluginMarketBtn').onclick = () => showNotification('Plugin market coming soon!','info');
+            document.getElementById('createBackupBtn').onclick = createBackup;
+            document.getElementById('restoreBackupBtn').onclick = () => backups.length && restoreBackup(0);
+            document.getElementById('broadcastBtn').onclick = broadcastMsg;
+            document.getElementById('clearChatBtn').onclick = clearChat;
+            document.getElementById('saveWorldBtn').onclick = saveWorld;
+            document.getElementById('exportLogsBtn').onclick = exportLogs;
+            document.getElementById('addPlayerBtn').onclick = addPlayer;
+            document.getElementById('openGuiBtn').onclick = openGui;
+            document.getElementById('openRtpBtn').onclick = openRtp;
+            document.getElementById('openOpMenuBtn').onclick = openOpMenu;
+            document.getElementById('rtpExecuteBtn').onclick = () => { randomTeleport(); };
+            document.getElementById('opAddBtn').onclick = addOp;
+            document.getElementById('opRemoveBtn').onclick = removeOp;
+            document.getElementById('opListBtn').onclick = updateOpList;
+            document.getElementById('commandInput').addEventListener('keypress', e => e.key === 'Enter' && sendCommand());
+            document.getElementById('playerNameInput').addEventListener('keypress', e => e.key === 'Enter' && addPlayer());
+        }
+
+        // Make global
+        window.executeGuiAction = executeGuiAction;
+        window.closeGui = closeGui;
+        window.closeRtp = closeRtp;
+        window.closeOpModal = closeOpModal;
+        window.kickPlayer = kickPlayer;
+        window.opPlayer = opPlayer;
+        window.teleportToPlayer = teleportToPlayer;
+        window.togglePlugin = togglePlugin;
+        window.deletePlugin = deletePlugin;
+        window.restoreBackup = restoreBackup;
+
+        // Initialize
+        function init() {
+            loadData();
+            setupEventListeners();
+            loadPlugins();
+            updatePlayersList();
+            loadBackups();
+            addConsoleLine('🍩 DonutSMP Server Manager for Minecraft 1.21.11 READY!', 'success');
+            addConsoleLine('✨ 1.21.11 Features: Optimized trial chambers, performance fixes, new optimizations', 'info');
+            addConsoleLine('📝 Commands: /donut (GUI) | /rtp (Random TP) | /trialchambers', 'info');
+        }
+
+        init();
+    </script>
+</body>
+</html>
