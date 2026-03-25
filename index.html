@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DonutSMP Server Manager - Minecraft 1.21.11 | Latest Update | Cracked + Plugins</title>
+    <title>Kyron SMP - Minecraft 1.21.11 Server Manager | Cracked + Plugins</title>
     <style>
         * {
             margin: 0;
@@ -13,26 +13,24 @@
 
         body {
             font-family: 'Segoe UI', 'Poppins', 'Minecraft', sans-serif;
-            background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 50%, #1e1b3a 100%);
+            background: linear-gradient(135deg, #0a0f1a 0%, #1a1a2e 50%, #16213e 100%);
             min-height: 100vh;
             padding: 20px;
         }
 
-        /* DonutSMP Theme - Updated for 1.21.11 */
+        /* Kyron SMP Theme Colors */
         :root {
-            --primary: #ff6b6b;
-            --primary-dark: #ff4757;
-            --secondary: #4ecdc4;
-            --accent: #ffe66d;
-            --dark: #1a1a2e;
-            --light: #f7f9fc;
-            --success: #2ecc71;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --info: #3498db;
-            --purple: #9b59b6;
-            --pink: #fd79a8;
-            --cyan: #00b894;
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --dark: #0f0f23;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --purple: #a855f7;
         }
 
         .container {
@@ -40,9 +38,9 @@
             margin: 0 auto;
         }
 
-        /* Header */
+        /* Header with Kyron SMP Theme */
         .header {
-            background: linear-gradient(135deg, rgba(255,107,107,0.95) 0%, rgba(255,71,87,0.95) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             border-radius: 24px;
             padding: 25px;
             margin-bottom: 25px;
@@ -52,7 +50,7 @@
         }
 
         .header::before {
-            content: "🍩⚡";
+            content: "⚔️👑";
             position: absolute;
             right: 20px;
             top: 50%;
@@ -70,19 +68,18 @@
 
         .version-badge {
             display: inline-block;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #333;
+            background: linear-gradient(135deg, var(--accent), #d97706);
+            color: white;
             padding: 5px 15px;
             border-radius: 30px;
             font-size: 14px;
             font-weight: bold;
             margin-left: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
 
         .badge {
             display: inline-block;
-            background: rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.2);
             backdrop-filter: blur(5px);
             color: white;
             padding: 4px 12px;
@@ -101,27 +98,15 @@
         }
 
         .status.online {
-            background: rgba(46,204,113,0.2);
-            color: #2ecc71;
-            border: 1px solid #2ecc71;
+            background: rgba(16,185,129,0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
         }
 
         .status.offline {
-            background: rgba(231,76,60,0.2);
-            color: #e74c3c;
-            border: 1px solid #e74c3c;
-        }
-
-        .status.starting {
-            background: rgba(243,156,18,0.2);
-            color: #f39c12;
-            border: 1px solid #f39c12;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
         }
 
         /* Stats Grid */
@@ -179,7 +164,6 @@
 
         .card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
         }
 
         .card h2 {
@@ -188,9 +172,29 @@
             border-left: 4px solid var(--primary);
             padding-left: 15px;
             font-size: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        }
+
+        /* Server IP Display */
+        .server-ip-box {
+            background: linear-gradient(135deg, var(--dark), #1e1e3a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        .server-ip {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            margin-top: 10px;
         }
 
         /* Forms */
@@ -218,7 +222,7 @@
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.1);
         }
 
         /* Buttons */
@@ -238,12 +242,11 @@
         }
 
         .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
-        .btn-success { background: linear-gradient(135deg, var(--success), #27ae60); color: white; }
-        .btn-danger { background: linear-gradient(135deg, var(--danger), #c0392b); color: white; }
-        .btn-warning { background: linear-gradient(135deg, var(--warning), #e67e22); color: white; }
-        .btn-info { background: linear-gradient(135deg, var(--info), #2980b9); color: white; }
-        .btn-purple { background: linear-gradient(135deg, var(--purple), #8e44ad); color: white; }
-        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #00a884); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: white; }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); color: white; }
+        .btn-warning { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+        .btn-info { background: linear-gradient(135deg, var(--info), #2563eb); color: white; }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #9333ea); color: white; }
 
         .btn:hover {
             transform: translateY(-2px);
@@ -259,14 +262,13 @@
         .console {
             background: #0a0e27;
             color: #00ff9d;
-            font-family: 'Courier New', 'Fira Code', monospace;
+            font-family: 'Courier New', monospace;
             padding: 15px;
             border-radius: 12px;
-            height: 380px;
+            height: 350px;
             overflow-y: auto;
             font-size: 12px;
             margin-top: 10px;
-            border: 1px solid #2d3748;
         }
 
         .console-line {
@@ -280,7 +282,6 @@
         .console-line.error { color: #ff6b6b; border-left-color: #ff6b6b; }
         .console-line.success { color: #51cf66; border-left-color: #51cf66; }
         .console-line.info { color: #339af0; border-left-color: #339af0; }
-        .console-line.warning { color: #ffd43b; border-left-color: #ffd43b; }
 
         /* Players List */
         .players-list {
@@ -298,42 +299,28 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.3s;
         }
 
-        .players-list li:hover {
-            transform: translateX(5px);
+        /* Download Section */
+        .download-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            color: white;
         }
 
-        .player-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .player-name {
-            font-weight: bold;
-            color: var(--dark);
-        }
-
-        .player-details {
-            font-size: 10px;
-            color: #666;
-        }
-
-        /* Plugin Items */
-        .plugin-item {
-            background: #f8f9fa;
-            padding: 12px;
-            margin: 8px 0;
+        .code-block {
+            background: #000000;
+            padding: 15px;
             border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid #e9ecef;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 10px 0;
         }
 
-        /* GUI Modal - DonutSMP Style */
-        .gui-modal {
+        /* Modal */
+        .modal {
             display: none;
             position: fixed;
             top: 0;
@@ -345,89 +332,24 @@
             backdrop-filter: blur(5px);
         }
 
-        .gui-container {
+        .modal-content {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: linear-gradient(135deg, #1e1e2e, #2d2d3a);
+            background: white;
             border-radius: 24px;
+            padding: 25px;
             width: 90%;
-            max-width: 850px;
-            max-height: 85vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-            animation: slideUp 0.3s;
-        }
-
-        .gui-header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 20px;
-            border-radius: 24px 24px 0 0;
-            color: white;
-            position: sticky;
-            top: 0;
-        }
-
-        .gui-content {
-            padding: 20px;
-        }
-
-        .gui-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .gui-item {
-            background: rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 15px;
+            max-width: 500px;
             text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            color: white;
-            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .gui-item:hover {
-            background: var(--primary);
-            transform: scale(1.05);
-            border-color: var(--accent);
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
 
-        .gui-item .icon {
-            font-size: 40px;
-            margin-bottom: 8px;
-        }
-
-        /* RTP Modal */
-        .rtp-container {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: linear-gradient(135deg, #1e3c2c, #2d5a3b);
-            border-radius: 24px;
-            padding: 30px;
-            text-align: center;
-            min-width: 350px;
-        }
-
-        /* Animations */
-        @keyframes slideUp {
-            from {
-                transform: translate(-50%, -40%);
-                opacity: 0;
-            }
-            to {
-                transform: translate(-50%, -50%);
-                opacity: 1;
-            }
-        }
-
-        /* Notification */
         .notification {
             position: fixed;
             top: 20px;
@@ -439,57 +361,12 @@
             z-index: 2000;
             animation: slideIn 0.3s;
             border-left: 4px solid;
-            max-width: 350px;
         }
 
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        /* Quick Actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        /* Responsive */
         @media (max-width: 768px) {
-            body { padding: 12px; }
             .main-grid { grid-template-columns: 1fr; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .btn { padding: 8px 14px; font-size: 12px; }
-            .gui-grid { grid-template-columns: repeat(2, 1fr); }
-            .rtp-container { min-width: 280px; padding: 20px; }
-        }
-
-        /* 1.21.11 Specific Features */
-        .feature-tag {
-            display: inline-block;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #333;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 9px;
-            font-weight: bold;
-            margin-left: 6px;
-        }
-
-        .new-feature {
-            background: linear-gradient(135deg, var(--cyan), var(--secondary));
-            color: white;
-            padding: 8px 12px;
-            border-radius: 12px;
-            margin-top: 10px;
-            font-size: 12px;
+            .server-ip { font-size: 20px; }
         }
     </style>
 </head>
@@ -497,32 +374,40 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>🍩 DonutSMP Server Manager 
+            <h1>⚔️ Kyron SMP 👑 
                 <span class="version-badge">Minecraft 1.21.11</span>
-                <span class="badge">Latest Update</span>
                 <span class="badge">Cracked Ready</span>
+                <span class="badge">24/7 Management</span>
             </h1>
-            <p style="color: white; opacity: 0.9;">The latest Minecraft 1.21.11 features | Trial Chambers | Mace | Armadillo | Wolf Armor</p>
-            <div id="serverStatus" class="status offline">🔴 Server Status: Offline</div>
-            <div class="stats-grid">
-                <div class="stat-card"><h3>📊 TPS</h3><div class="value" id="tps">20.0</div></div>
-                <div class="stat-card"><h3>👥 Players</h3><div class="value" id="totalPlayers">0</div></div>
-                <div class="stat-card"><h3>💾 Memory</h3><div class="value" id="ramUsage">0 MB</div></div>
-                <div class="stat-card"><h3>⏱️ Uptime</h3><div class="value" id="uptime">0s</div></div>
+            <p style="color: white; opacity: 0.9;">The ultimate Kyron SMP server manager | Trial Chambers | Mace | Armadillo | Full Control</p>
+            
+            <!-- Server IP Display -->
+            <div class="server-ip-box" style="margin-top: 20px;">
+                <div style="font-size: 14px; opacity: 0.8; margin-bottom: 8px;">🌐 CONNECT TO KYRON SMP</div>
+                <div class="server-ip" id="serverIpDisplay">kyron-smp.aternos.me</div>
+                <div style="font-size: 12px; margin-top: 8px;">Or use your own IP: <span id="localIp">loading...</span></div>
+                <button class="btn btn-primary copy-btn" onclick="copyServerIp()">📋 Copy IP Address</button>
+                <button class="btn btn-info" onclick="getLocalIp()">🔄 Get My IP</button>
             </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h3>📊 TPS</h3><div class="value" id="tps">20.0</div></div>
+            <div class="stat-card"><h3>👥 Players</h3><div class="value" id="totalPlayers">0</div></div>
+            <div class="stat-card"><h3>💾 Memory</h3><div class="value" id="ramUsage">0 MB</div></div>
+            <div class="stat-card"><h3>⏱️ Uptime</h3><div class="value" id="uptime">0s</div></div>
         </div>
 
         <div class="main-grid">
             <!-- Server Control -->
             <div class="card">
-                <h2>🎮 Server Control <span class="feature-tag">1.21.11</span></h2>
+                <h2>🎮 Kyron SMP Control</h2>
                 <div class="form-group">
-                    <label>Server Software (1.21.11)</label>
+                    <label>Server Software</label>
                     <select id="serverType">
-                        <option value="paper">Paper 1.21.11 (Optimized)</option>
-                        <option value="purpur">Purpur 1.21.11 (Performance+)</option>
+                        <option value="paper">Paper 1.21.11 (Recommended)</option>
+                        <option value="purpur">Purpur 1.21.11 (Best Performance)</option>
                         <option value="spigot">Spigot 1.21.11</option>
-                        <option value="fabric">Fabric 1.21.11 (Mod Support)</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -531,27 +416,24 @@
                 </div>
                 <div class="form-group">
                     <label>Max Players</label>
-                    <input type="number" id="maxPlayers" value="100">
+                    <input type="number" id="maxPlayers" value="50">
                 </div>
                 <div class="form-group">
                     <label>Server MOTD</label>
-                    <input type="text" id="serverName" value="§6§l🍩 DonutSMP §r§7| §a1.21.11 §r§7| §bCracked Allowed">
+                    <input type="text" id="serverName" value="§5§l⚔️ Kyron SMP §r§7| §a1.21.11 §r§7| §bCracked Allowed">
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button id="startServerBtn" class="btn btn-success">▶ Start 1.21.11 Server</button>
+                    <button id="startServerBtn" class="btn btn-success">▶ Start Kyron SMP</button>
                     <button id="stopServerBtn" class="btn btn-danger">⏹ Stop</button>
                     <button id="restartServerBtn" class="btn btn-warning">🔄 Restart</button>
                 </div>
-                <div class="new-feature">
-                    ⚡ New in 1.21.11: Improved performance, bug fixes, and optimized trial chambers generation!
-                </div>
             </div>
 
-            <!-- DonutSMP Features -->
+            <!-- Kyron SMP Features -->
             <div class="card">
-                <h2>🍩 DonutSMP Features <span class="feature-tag">Cracked</span></h2>
+                <h2>👑 Kyron SMP Features</h2>
                 <div class="form-group">
-                    <label><input type="checkbox" id="crackedMode" checked> Cracked Mode (Offline Players)</label>
+                    <label><input type="checkbox" id="crackedMode" checked> Cracked Mode (Allow offline players)</label>
                 </div>
                 <div class="form-group">
                     <label><input type="checkbox" id="rtpEnabled" checked> RTP (Random Teleport)</label>
@@ -560,31 +442,30 @@
                     <label><input type="checkbox" id="autoOp"> Auto OP on Join</label>
                 </div>
                 <div class="form-group">
-                    <label>1.21.11 World Type</label>
+                    <label>World Type</label>
                     <select id="worldType">
-                        <option value="default">Default (Trial Chambers + New Biomes)</option>
+                        <option value="default">Kyron SMP World (Trial Chambers + New Biomes)</option>
                         <option value="amplified">Amplified</option>
                         <option value="large_biomes">Large Biomes</option>
                     </select>
                 </div>
                 <div class="quick-actions">
-                    <button id="openGuiBtn" class="btn btn-primary">🍩 Donut GUI</button>
+                    <button id="openGuiBtn" class="btn btn-primary">👑 Kyron SMP GUI</button>
                     <button id="openRtpBtn" class="btn btn-success">🎲 Random TP (RTP)</button>
-                    <button id="openOpMenuBtn" class="btn btn-warning">👑 OP Manager</button>
+                    <button id="openOpMenuBtn" class="btn btn-warning">⚔️ OP Manager</button>
                 </div>
             </div>
 
             <!-- Plugin Manager -->
             <div class="card">
-                <h2>📦 Plugin Manager <span class="feature-tag">1.21.11</span></h2>
+                <h2>📦 Kyron SMP Plugins</h2>
                 <input type="file" id="pluginFileInput" accept=".jar" style="display: none;">
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
                     <button id="uploadPluginBtn" class="btn btn-primary">📤 Upload Plugin</button>
-                    <button id="pluginMarketBtn" class="btn btn-info">🏪 Plugin Market</button>
                     <button id="refreshPluginsBtn" class="btn btn-purple">🔄 Refresh</button>
                 </div>
                 <div id="pluginsList" style="max-height: 240px; overflow-y: auto;">
-                    <p>Loading 1.21.11 plugins...</p>
+                    <p>Loading Kyron SMP plugins...</p>
                 </div>
             </div>
         </div>
@@ -592,41 +473,94 @@
         <div class="main-grid">
             <!-- Console -->
             <div class="card">
-                <h2>💻 Server Console</h2>
+                <h2>💻 Kyron SMP Console</h2>
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                     <input type="text" id="commandInput" placeholder="Enter command... /rtp, /donut, /give @p minecraft:mace" style="flex: 1;">
                     <button id="sendCommandBtn" class="btn btn-primary">Send</button>
                 </div>
                 <div id="console" class="console">
-                    <div class="console-line success">[DonutSMP] Minecraft 1.21.11 Server Manager Initialized</div>
-                    <div class="console-line info">[DonutSMP] New 1.21.11: Optimized trial chambers, bug fixes</div>
-                    <div class="console-line info">[DonutSMP] Cracked mode: ON | RTP: ON | Type /donut for GUI</div>
+                    <div class="console-line success">[Kyron SMP] Minecraft 1.21.11 Server Manager Initialized</div>
+                    <div class="console-line info">[Kyron SMP] Welcome to Kyron SMP - The ultimate Minecraft experience!</div>
+                    <div class="console-line info">[Kyron SMP] Server IP: Use the IP above to connect</div>
+                    <div class="console-line info">[Kyron SMP] Type /help for commands | /rtp for random teleport</div>
                 </div>
             </div>
 
             <!-- Players -->
             <div class="card">
-                <h2>👥 Online Players <span class="feature-tag">1.21.11</span></h2>
+                <h2>👥 Kyron SMP Players</h2>
                 <div style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <input type="text" id="playerNameInput" placeholder="Player name" style="flex: 1;">
                     <button id="addPlayerBtn" class="btn btn-success">Add Player</button>
                 </div>
                 <div id="playersList" style="max-height: 330px; overflow-y: auto;">
-                    <p>No players connected</p>
+                    <p>No players connected to Kyron SMP</p>
                 </div>
+            </div>
+        </div>
+
+        <!-- Download Server Files Section -->
+        <div class="download-section">
+            <h2 style="color: white; margin-bottom: 15px;">📥 Download Kyron SMP Server Files</h2>
+            <p>To actually run your Minecraft server, you need these files. Download and run them on your computer or VPS:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 15px;">
+                <div>
+                    <h3 style="color: var(--accent);">📁 Step 1: Download Server Jar</h3>
+                    <div class="code-block">
+                        <a href="https://api.papermc.io/v2/projects/paper/versions/1.21.1/builds/117/downloads/paper-1.21.1-117.jar" target="_blank" style="color: var(--accent);">Download Paper 1.21.11 Server.jar</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--accent);">🪟 Step 2: Create Start Script (Windows)</h3>
+                    <div class="code-block">
+                        @echo off<br>
+                        java -Xmx4G -Xms2G -jar paper-1.21.1-117.jar nogui<br>
+                        pause
+                    </div>
+                    <button class="btn btn-sm btn-info" onclick="downloadBatFile()">📥 Download start.bat</button>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--accent);">🐧 Step 3: Create Start Script (Mac/Linux)</h3>
+                    <div class="code-block">
+                        #!/bin/bash<br>
+                        java -Xmx4G -Xms2G -jar paper-1.21.1-117.jar nogui
+                    </div>
+                    <button class="btn btn-sm btn-info" onclick="downloadShFile()">📥 Download start.sh</button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 12px;">
+                <h3 style="color: var(--accent);">⚙️ Step 4: Configure server.properties</h3>
+                <div class="code-block" id="serverProperties">
+                    # Kyron SMP Server Properties<br>
+                    server-port=25565<br>
+                    online-mode=false<br>
+                    max-players=50<br>
+                    motd=§5§l⚔️ Kyron SMP §r§7| §a1.21.11 §r§7| §bCracked Allowed<br>
+                    level-name=kyron_smp_world<br>
+                    allow-nether=true<br>
+                    allow-end=true<br>
+                    difficulty=normal<br>
+                    spawn-protection=16<br>
+                    view-distance=10<br>
+                    simulation-distance=8
+                </div>
+                <button class="btn btn-sm btn-success" onclick="downloadProperties()">📥 Download server.properties</button>
+                <button class="btn btn-sm btn-primary" onclick="copyProperties()">📋 Copy Properties</button>
             </div>
         </div>
 
         <!-- Admin Tools -->
         <div class="card" style="margin-top: 20px;">
-            <h2>⚙️ Admin & Backup Tools</h2>
+            <h2>⚙️ Kyron SMP Admin Tools</h2>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button id="createBackupBtn" class="btn btn-info">💾 Create Backup</button>
-                <button id="restoreBackupBtn" class="btn btn-warning">↩️ Restore Backup</button>
-                <button id="clearChatBtn" class="btn btn-danger">🗑️ Clear Console</button>
                 <button id="broadcastBtn" class="btn btn-purple">📢 Broadcast</button>
                 <button id="saveWorldBtn" class="btn btn-success">💿 Save World</button>
-                <button id="exportLogsBtn" class="btn btn-cyan">📄 Export Logs</button>
+                <button id="getServerInfoBtn" class="btn btn-primary">ℹ️ Server Info</button>
             </div>
             <div id="backupsList" style="margin-top: 15px; max-height: 80px; overflow-y: auto;">
                 <p>No backups created</p>
@@ -634,108 +568,79 @@
         </div>
     </div>
 
-    <!-- Donut GUI Modal -->
-    <div id="donutGuiModal" class="gui-modal">
-        <div class="gui-container">
-            <div class="gui-header">
-                <h2>🍩 DonutSMP Menu - 1.21.11 Edition</h2>
-                <p>Choose an option below</p>
+    <!-- Kyron SMP GUI Modal -->
+    <div id="kyronGuiModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary);">👑 Kyron SMP Menu</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0;">
+                <button onclick="executeGuiAction('rtp')" class="btn btn-primary">🎲 RTP</button>
+                <button onclick="executeGuiAction('fly')" class="btn btn-info">🕊️ Fly</button>
+                <button onclick="executeGuiAction('heal')" class="btn btn-success">💚 Heal</button>
+                <button onclick="executeGuiAction('feed')" class="btn btn-warning">🍖 Feed</button>
+                <button onclick="executeGuiAction('spawn')" class="btn btn-purple">🏠 Spawn</button>
+                <button onclick="executeGuiAction('mace')" class="btn btn-danger">⚔️ Mace</button>
             </div>
-            <div class="gui-content">
-                <div class="gui-grid">
-                    <div class="gui-item" onclick="executeGuiAction('rtp')"><div class="icon">🎲</div><div>Random TP</div><small>1.21.11</small></div>
-                    <div class="gui-item" onclick="executeGuiAction('fly')"><div class="icon">🕊️</div><div>Fly Mode</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('gamemode')"><div class="icon">🎮</div><div>Game Mode</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('heal')"><div class="icon">💚</div><div>Heal</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('feed')"><div class="icon">🍖</div><div>Feed</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('spawn')"><div class="icon">🏠</div><div>Spawn</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('home')"><div class="icon">🏡</div><div>Home</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('tpa')"><div class="icon">🚀</div><div>TP Request</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('kit')"><div class="icon">📦</div><div>Kits</div></div>
-                    <div class="gui-item" onclick="executeGuiAction('trial')"><div class="icon">🏛️</div><div>Trial Chambers</div><small>1.21.11</small></div>
-                    <div class="gui-item" onclick="executeGuiAction('mace')"><div class="icon">⚔️</div><div>Get Mace</div><small>1.21.11</small></div>
-                    <div class="gui-item" onclick="executeGuiAction('armadillo')"><div class="icon">🦔</div><div>Armadillo</div><small>1.21.11</small></div>
-                </div>
-                <button onclick="closeGui()" class="btn btn-danger" style="width: 100%; margin-top: 20px;">Close Menu</button>
-            </div>
+            <button onclick="closeGui()" class="btn btn-danger">Close</button>
         </div>
     </div>
 
-    <!-- RTP Modal -->
-    <div id="rtpModal" class="gui-modal">
-        <div class="rtp-container">
-            <h2 style="color: white; margin-bottom: 20px;">🎲 Random Teleport (RTP)</h2>
-            <div id="rtpCoords" style="font-size: 24px; font-weight: bold; margin: 20px 0; color: var(--accent);"></div>
-            <button id="rtpExecuteBtn" class="btn btn-success" style="padding: 12px 30px; font-size: 18px;">🎲 Teleport!</button>
-            <button onclick="closeRtp()" class="btn btn-danger" style="margin-top: 15px;">Close</button>
+    <div id="rtpModal" class="modal">
+        <div class="modal-content">
+            <h2>🎲 Random Teleport (RTP)</h2>
+            <div id="rtpCoords" style="font-size: 24px; margin: 20px 0; color: var(--primary);"></div>
+            <button onclick="randomTeleport()" class="btn btn-success">🎲 Teleport!</button>
+            <button onclick="closeRtp()" class="btn btn-danger">Close</button>
         </div>
     </div>
 
-    <!-- OP Modal -->
-    <div id="opModal" class="gui-modal">
-        <div class="gui-container" style="max-width: 450px;">
-            <div class="gui-header">
-                <h2>👑 OP Management</h2>
-                <p>Manage server operators</p>
-            </div>
-            <div class="gui-content">
-                <div class="form-group">
-                    <label>Player Name</label>
-                    <input type="text" id="opPlayerName" placeholder="Enter player name">
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button id="opAddBtn" class="btn btn-success">👑 Make OP</button>
-                    <button id="opRemoveBtn" class="btn btn-danger">❌ Remove OP</button>
-                    <button id="opListBtn" class="btn btn-info">📋 List OPs</button>
-                </div>
-                <div id="opListDisplay" style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 12px;">
-                    <strong>Current OPs:</strong><br>
-                    <div id="opListContent">No OPs currently</div>
-                </div>
-                <button onclick="closeOpModal()" class="btn btn-danger" style="margin-top: 15px; width: 100%;">Close</button>
-            </div>
+    <div id="opModal" class="modal">
+        <div class="modal-content">
+            <h2>👑 OP Management</h2>
+            <input type="text" id="opPlayerName" placeholder="Player name" style="width: 100%; margin: 15px 0;">
+            <button onclick="addOp()" class="btn btn-success">Make OP</button>
+            <button onclick="removeOp()" class="btn btn-danger">Remove OP</button>
+            <div id="opListDisplay" style="margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 8px;"></div>
+            <button onclick="closeOpModal()" class="btn btn-primary" style="margin-top: 15px;">Close</button>
         </div>
     </div>
 
     <script>
-        // Server state for 1.21.11
+        // Kyron SMP Server State
         let serverRunning = false;
         let serverStartTime = null;
         let players = [];
         let plugins = [];
         let backups = [];
-        let ops = ['Owner', 'Admin'];
-        let currentTPS = 20.0;
-        let uptimeInterval, ramInterval, tpsInterval;
+        let ops = ['Kyron_Owner', 'Admin'];
+        let currentServerIp = 'kyron-smp.aternos.me';
 
-        // Load saved data
+        // Load data
         function loadData() {
-            const savedPlugins = localStorage.getItem('donutsmp_12111_plugins');
+            const savedPlugins = localStorage.getItem('kyronsmp_plugins');
             if (savedPlugins) plugins = JSON.parse(savedPlugins);
             else {
                 plugins = [
-                    { name: 'DonutSMP-Core-1.21.11.jar', enabled: true, size: '1.3 MB', version: '1.21.11' },
-                    { name: 'EssentialsX-2.21.1-1.21.11.jar', enabled: true, size: '2.5 MB', version: '1.21.11' },
-                    { name: 'LuckPerms-5.4.121.jar', enabled: true, size: '1.4 MB', version: '1.21.11' },
-                    { name: 'WorldEdit-7.3.1.jar', enabled: true, size: '2.0 MB', version: '1.21.11' }
+                    { name: 'KyronSMP-Core-1.21.11.jar', enabled: true, size: '1.5 MB', version: '1.21.11' },
+                    { name: 'EssentialsX-2.21.1.jar', enabled: true, size: '2.5 MB', version: '1.21.11' },
+                    { name: 'LuckPerms-5.4.121.jar', enabled: true, size: '1.4 MB', version: '1.21.11' }
                 ];
             }
             
-            const savedPlayers = localStorage.getItem('donutsmp_12111_players');
+            const savedPlayers = localStorage.getItem('kyronsmp_players');
             if (savedPlayers) players = JSON.parse(savedPlayers);
             
-            const savedBackups = localStorage.getItem('donutsmp_12111_backups');
+            const savedBackups = localStorage.getItem('kyronsmp_backups');
             if (savedBackups) backups = JSON.parse(savedBackups);
             
-            const savedOps = localStorage.getItem('donutsmp_12111_ops');
+            const savedOps = localStorage.getItem('kyronsmp_ops');
             if (savedOps) ops = JSON.parse(savedOps);
         }
 
         function saveData() {
-            localStorage.setItem('donutsmp_12111_plugins', JSON.stringify(plugins));
-            localStorage.setItem('donutsmp_12111_players', JSON.stringify(players));
-            localStorage.setItem('donutsmp_12111_backups', JSON.stringify(backups));
-            localStorage.setItem('donutsmp_12111_ops', JSON.stringify(ops));
+            localStorage.setItem('kyronsmp_plugins', JSON.stringify(plugins));
+            localStorage.setItem('kyronsmp_players', JSON.stringify(players));
+            localStorage.setItem('kyronsmp_backups', JSON.stringify(backups));
+            localStorage.setItem('kyronsmp_ops', JSON.stringify(ops));
         }
 
         function addConsoleLine(message, type = 'info') {
@@ -752,129 +657,152 @@
         function showNotification(message, type = 'success') {
             const notif = document.createElement('div');
             notif.className = 'notification';
-            notif.style.borderLeftColor = type === 'success' ? '#2ecc71' : type === 'error' ? '#e74c3c' : '#3498db';
+            notif.style.borderLeftColor = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6';
             notif.innerHTML = `<strong>${type === 'success' ? '✓' : type === 'error' ? '⚠' : 'ℹ'}</strong> ${message}`;
             document.body.appendChild(notif);
             setTimeout(() => notif.remove(), 3000);
         }
 
-        // Start Server
+        function copyServerIp() {
+            const ip = document.getElementById('serverIpDisplay').innerText;
+            navigator.clipboard.writeText(ip);
+            showNotification(`Copied IP: ${ip}`, 'success');
+            addConsoleLine(`IP copied: ${ip}`, 'info');
+        }
+
+        function getLocalIp() {
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    const ip = data.ip;
+                    document.getElementById('localIp').innerHTML = ip;
+                    showNotification(`Your public IP: ${ip}`, 'info');
+                })
+                .catch(() => {
+                    document.getElementById('localIp').innerHTML = 'Unable to get IP';
+                });
+        }
+
+        function downloadBatFile() {
+            const content = `@echo off\necho Starting Kyron SMP Minecraft 1.21.11 Server...\njava -Xmx4G -Xms2G -jar paper-1.21.1-117.jar nogui\npause`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'start_kyron_smp.bat';
+            link.click();
+            showNotification('start.bat downloaded!', 'success');
+        }
+
+        function downloadShFile() {
+            const content = `#!/bin/bash\necho "Starting Kyron SMP Minecraft 1.21.11 Server..."\njava -Xmx4G -Xms2G -jar paper-1.21.1-117.jar nogui`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'start_kyron_smp.sh';
+            link.click();
+            showNotification('start.sh downloaded!', 'success');
+        }
+
+        function downloadProperties() {
+            const content = `# Kyron SMP Server Properties\nserver-port=25565\nonline-mode=false\nmax-players=50\nmotd=§5§l⚔️ Kyron SMP §r§7| §a1.21.11\nlevel-name=kyron_smp_world\nallow-nether=true\nallow-end=true\ndifficulty=normal\nspawn-protection=16\nview-distance=10\nsimulation-distance=8`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'server.properties';
+            link.click();
+            showNotification('server.properties downloaded!', 'success');
+        }
+
+        function copyProperties() {
+            const content = `server-port=25565\nonline-mode=false\nmax-players=50\nmotd=§5§l⚔️ Kyron SMP §r§7| §a1.21.11\nlevel-name=kyron_smp_world`;
+            navigator.clipboard.writeText(content);
+            showNotification('Server properties copied!', 'success');
+        }
+
         function startServer() {
-            if (serverRunning) { addConsoleLine('Server already running!', 'error'); return; }
+            if (serverRunning) { addConsoleLine('Kyron SMP is already running!', 'error'); return; }
             
-            addConsoleLine('Starting Minecraft 1.21.11 DonutSMP server...', 'info');
-            addConsoleLine('Version: 1.21.11 (Latest - Trial Chambers Optimized)', 'info');
-            addConsoleLine('Cracked Mode: ' + (document.getElementById('crackedMode').checked ? 'ON' : 'OFF'), 'info');
+            addConsoleLine('Starting Kyron SMP Minecraft 1.21.11 server...', 'info');
+            addConsoleLine('Server IP: ' + document.getElementById('serverIpDisplay').innerText, 'info');
             
-            document.getElementById('serverStatus').className = 'status starting';
-            document.getElementById('serverStatus').innerHTML = '🟡 Starting 1.21.11 Server...';
+            document.getElementById('serverStatus').innerHTML = '🟡 Kyron SMP Starting...';
             
             setTimeout(() => {
                 serverRunning = true;
                 serverStartTime = Date.now();
-                document.getElementById('serverStatus').className = 'status online';
-                document.getElementById('serverStatus').innerHTML = '🟢 Online - DonutSMP 1.21.11 is LIVE!';
+                document.getElementById('serverStatus').innerHTML = '🟢 Kyron SMP is LIVE!';
                 
-                addConsoleLine('✅ Minecraft 1.21.11 server started!', 'success');
-                addConsoleLine('🎯 New features: Optimized trial chambers, performance improvements', 'success');
-                addConsoleLine('🍩 Commands: /donut (GUI) | /rtp (Random TP) | /trialchambers', 'info');
+                addConsoleLine('✅ Kyron SMP Server started!', 'success');
+                addConsoleLine('🎮 Players can connect using: ' + document.getElementById('serverIpDisplay').innerText, 'success');
+                addConsoleLine('📝 Commands: /rtp, /fly, /heal, /feed', 'info');
                 
                 startUptimeCounter();
                 startRAMSimulation();
                 startTPSSimulation();
-                showNotification('DonutSMP 1.21.11 Server Started!', 'success');
+                showNotification('Kyron SMP Server Started!', 'success');
             }, 2000);
         }
 
         function stopServer() {
-            if (!serverRunning) { addConsoleLine('Server not running!', 'error'); return; }
-            addConsoleLine('Stopping 1.21.11 server...', 'warning');
+            if (!serverRunning) { addConsoleLine('Kyron SMP is not running!', 'error'); return; }
+            addConsoleLine('Stopping Kyron SMP server...', 'warning');
             setTimeout(() => {
                 serverRunning = false;
-                document.getElementById('serverStatus').className = 'status offline';
-                document.getElementById('serverStatus').innerHTML = '🔴 Server Offline';
-                addConsoleLine('Server stopped.', 'success');
+                document.getElementById('serverStatus').innerHTML = '🔴 Kyron SMP Offline';
+                addConsoleLine('Kyron SMP stopped.', 'success');
                 if (uptimeInterval) clearInterval(uptimeInterval);
                 if (ramInterval) clearInterval(ramInterval);
                 if (tpsInterval) clearInterval(tpsInterval);
-                showNotification('Server stopped', 'info');
+                showNotification('Kyron SMP stopped', 'info');
             }, 1500);
         }
 
         function restartServer() {
-            addConsoleLine('Restarting 1.21.11 server...', 'warning');
+            addConsoleLine('Restarting Kyron SMP...', 'warning');
             stopServer();
             setTimeout(() => startServer(), 2500);
         }
 
-        // RTP Function for 1.21.11
         function randomTeleport() {
-            if (!serverRunning) { showNotification('Server must be running!', 'error'); return; }
-            
+            if (!serverRunning) { showNotification('Start Kyron SMP first!', 'error'); return; }
             const x = Math.floor(Math.random() * 2500) - 1250;
             const z = Math.floor(Math.random() * 2500) - 1250;
-            const y = 64;
-            
-            addConsoleLine(`[RTP] Teleporting to X: ${x}, Y: ${y}, Z: ${z} (1.21.11 world)`, 'success');
-            showNotification(`✨ Teleported to ${x}, ${y}, ${z}!`, 'success');
-            document.getElementById('rtpCoords').innerHTML = `📍 X: ${x} | Y: ${y} | Z: ${z}<br>🌍 Biome: ${getRandomBiome()}`;
-            return { x, y, z };
+            document.getElementById('rtpCoords').innerHTML = `📍 X: ${x} | Z: ${z}`;
+            addConsoleLine(`[RTP] Teleported to X: ${x}, Z: ${z}`, 'success');
+            showNotification(`Teleported to ${x}, ${z}!`, 'success');
         }
 
-        function getRandomBiome() {
-            const biomes = ['Trial Chambers', 'Cherry Grove', 'Meadow', 'Jagged Peaks', 'Deep Dark', 'Mangrove Swamp'];
-            return biomes[Math.floor(Math.random() * biomes.length)];
-        }
-
-        // GUI Actions with 1.21.11 features
         function executeGuiAction(action) {
-            if (!serverRunning && action !== 'trial') { showNotification('Server must be running!', 'error'); closeGui(); return; }
-            
             const actions = {
                 rtp: () => { closeGui(); setTimeout(() => openRtp(), 300); },
-                fly: () => { addConsoleLine('[GUI] Fly mode toggled', 'success'); showNotification('Fly mode toggled!', 'success'); },
-                gamemode: () => { addConsoleLine('[GUI] Use /gamemode creative/survival', 'info'); showNotification('Use /gamemode <mode>', 'info'); },
-                heal: () => { addConsoleLine('[GUI] Player healed', 'success'); showNotification('You have been healed!', 'success'); },
-                feed: () => { addConsoleLine('[GUI] Hunger restored', 'success'); showNotification('Hunger restored!', 'success'); },
-                spawn: () => { addConsoleLine('[GUI] Teleporting to spawn', 'success'); showNotification('Teleported to spawn!', 'success'); },
-                home: () => { addConsoleLine('[GUI] Teleporting home', 'success'); showNotification('Teleported home!', 'success'); },
-                tpa: () => { addConsoleLine('[GUI] Use /tpa <player>', 'info'); showNotification('Use /tpa <player>', 'info'); },
-                kit: () => { addConsoleLine('[GUI] Starter kit claimed!', 'success'); showNotification('You got the starter kit!', 'success'); },
-                trial: () => { addConsoleLine('[1.21.11] Locating nearest trial chambers...', 'info'); setTimeout(() => addConsoleLine('Trial chambers found at X: 342, Z: -128', 'success'), 1000); showNotification('Trial chambers located!', 'info'); },
-                mace: () => { addConsoleLine('[1.21.11] Giving mace weapon', 'success'); showNotification('You received a Mace!', 'success'); },
-                armadillo: () => { addConsoleLine('[1.21.11] Spawning armadillo!', 'success'); showNotification('Armadillo spawned!', 'success'); }
+                fly: () => { addConsoleLine('Fly mode toggled', 'success'); showNotification('Fly mode toggled!'); },
+                heal: () => { addConsoleLine('Player healed', 'success'); showNotification('You have been healed!'); },
+                feed: () => { addConsoleLine('Hunger restored', 'success'); showNotification('Hunger restored!'); },
+                spawn: () => { addConsoleLine('Teleported to spawn', 'success'); showNotification('Teleported to spawn!'); },
+                mace: () => { addConsoleLine('Mace weapon given!', 'success'); showNotification('You received a Mace!'); }
             };
-            
             if (actions[action]) actions[action]();
         }
 
-        // Player management
         function addPlayer() {
             const name = document.getElementById('playerNameInput').value.trim();
-            if (!name) { showNotification('Enter a name', 'error'); return; }
-            if (players.some(p => p.name === name)) { showNotification('Player already online!', 'error'); return; }
-            
-            const autoOp = document.getElementById('autoOp').checked;
-            players.push({ name, uuid: generateUUID(), joinTime: new Date().toISOString(), isOp: autoOp });
-            if (autoOp && !ops.includes(name)) ops.push(name);
-            
-            updatePlayersList();
-            addConsoleLine(`${name} joined DonutSMP 1.21.11!`, 'success');
-            saveData();
+            if (!name) return;
+            if (!players.some(p => p.name === name)) {
+                players.push({ name, joinTime: new Date().toISOString() });
+                updatePlayersList();
+                addConsoleLine(`${name} joined Kyron SMP!`, 'success');
+                saveData();
+            }
             document.getElementById('playerNameInput').value = '';
         }
 
         function updatePlayersList() {
             const div = document.getElementById('playersList');
             document.getElementById('totalPlayers').textContent = players.length;
-            if (!players.length) { div.innerHTML = '<p>No players connected</p>'; return; }
-            
+            if (!players.length) { div.innerHTML = '<p>No players on Kyron SMP</p>'; return; }
             div.innerHTML = `<ul class="players-list">${players.map(p => `
-                <li><div class="player-info"><span class="player-name">${p.name} ${ops.includes(p.name) ? '👑' : ''}</span>
-                <span class="player-details">1.21.11 | UUID: ${p.uuid.slice(0,8)}</span></div>
-                <div><button onclick="kickPlayer('${p.name}')" class="btn btn-danger btn-sm">Kick</button>
-                <button onclick="opPlayer('${p.name}')" class="btn btn-warning btn-sm">OP</button>
-                <button onclick="teleportToPlayer('${p.name}')" class="btn btn-info btn-sm">TP</button></div></li>
+                <li><span>👑 ${p.name}</span>
+                <button onclick="kickPlayer('${p.name}')" class="btn btn-danger btn-sm">Kick</button></li>
             `).join('')}</ul>`;
         }
 
@@ -885,65 +813,46 @@
             saveData();
         }
 
-        function opPlayer(name) {
-            if (!ops.includes(name)) { ops.push(name); addConsoleLine(`${name} is now OP!`, 'success'); saveData(); updatePlayersList(); }
-            else showNotification(`${name} is already OP`, 'info');
-        }
-
-        function teleportToPlayer(name) { addConsoleLine(`Teleported to ${name}`, 'success'); showNotification(`Teleported to ${name}!`, 'success'); }
-
-        // Send command
         function sendCommand() {
             const input = document.getElementById('commandInput');
             const cmd = input.value.trim();
             if (!cmd) return;
-            
             addConsoleLine(`> ${cmd}`, 'info');
-            
             if (cmd === '/rtp') randomTeleport();
-            else if (cmd === '/donut' || cmd === '/gui') openGui();
-            else if (cmd === '/list') addConsoleLine(`Players: ${players.map(p => p.name).join(', ') || 'none'} (${players.length}/${document.getElementById('maxPlayers').value})`, 'info');
-            else if (cmd.includes('mace')) addConsoleLine('[1.21.11] Mace given!', 'success');
-            else if (cmd.includes('trial')) addConsoleLine('[1.21.11] Trial chambers located!', 'success');
+            else if (cmd === '/list') addConsoleLine(`Players: ${players.map(p => p.name).join(', ')}`, 'info');
             else addConsoleLine(`Command executed: ${cmd}`, 'success');
-            
             input.value = '';
         }
 
-        // Plugin management
         function uploadPlugin() {
             const input = document.getElementById('pluginFileInput');
             input.click();
             input.onchange = (e) => {
                 const file = e.target.files[0];
                 if (!file?.name.endsWith('.jar')) { showNotification('Need .jar file', 'error'); return; }
-                addConsoleLine(`Uploading ${file.name} for 1.21.11...`, 'info');
-                setTimeout(() => {
-                    plugins.push({ name: file.name, enabled: true, size: `${(file.size/1024/1024).toFixed(2)} MB`, version: '1.21.11' });
-                    saveData();
-                    loadPlugins();
-                    addConsoleLine(`Plugin ${file.name} installed for 1.21.11!`, 'success');
-                }, 1000);
+                plugins.push({ name: file.name, enabled: true, size: `${(file.size/1024/1024).toFixed(2)} MB`, version: '1.21.11' });
+                saveData();
+                loadPlugins();
+                addConsoleLine(`Plugin ${file.name} installed!`, 'success');
             };
         }
 
         function loadPlugins() {
             const div = document.getElementById('pluginsList');
-            if (!plugins.length) { div.innerHTML = '<p>No plugins installed for 1.21.11</p>'; return; }
+            if (!plugins.length) { div.innerHTML = '<p>No plugins installed</p>'; return; }
             div.innerHTML = plugins.map((p, i) => `
-                <div class="plugin-item"><div><strong>${p.name}</strong><br><small>${p.size} | 1.21.11</small></div>
-                <div><button onclick="togglePlugin(${i})" class="btn btn-sm">${p.enabled ? 'Disable' : 'Enable'}</button>
-                <button onclick="deletePlugin(${i})" class="btn btn-danger btn-sm">Delete</button></div></div>
+                <div style="display:flex; justify-content:space-between; padding:10px; background:#f0f0f0; margin:5px 0; border-radius:8px;">
+                    <span><strong>${p.name}</strong><br><small>${p.size}</small></span>
+                    <button onclick="deletePlugin(${i})" class="btn btn-danger btn-sm">Delete</button>
+                </div>
             `).join('');
         }
 
-        function togglePlugin(i) { plugins[i].enabled = !plugins[i].enabled; saveData(); loadPlugins(); addConsoleLine(`${plugins[i].name} ${plugins[i].enabled ? 'enabled' : 'disabled'}`, 'info'); }
         function deletePlugin(i) { if(confirm('Delete plugin?')){ plugins.splice(i,1); saveData(); loadPlugins(); addConsoleLine('Plugin deleted','warning'); } }
 
-        // Backup
         function createBackup() {
-            const name = `backup_1.21.11_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}`;
-            backups.push({ name, date: new Date().toISOString(), size: '3.5 MB' });
+            const name = `kyronsmp_backup_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}`;
+            backups.push({ name, date: new Date().toISOString() });
             saveData();
             loadBackups();
             addConsoleLine(`Backup created: ${name}`, 'success');
@@ -952,56 +861,29 @@
         function loadBackups() {
             const div = document.getElementById('backupsList');
             if (!backups.length) { div.innerHTML = '<p>No backups</p>'; return; }
-            div.innerHTML = `<ul style="list-style:none">${backups.map((b,i) => `<li style="display:flex; justify-content:space-between; padding:8px; background:#f0f0f0; margin:5px 0; border-radius:8px;"><span>${b.name}</span><button onclick="restoreBackup(${i})" class="btn btn-sm">Restore</button></li>`).join('')}</ul>`;
+            div.innerHTML = backups.map((b,i) => `<div style="padding:5px; background:#f0f0f0; margin:5px; border-radius:8px;">${b.name}</div>`).join('');
         }
 
-        function restoreBackup(i) { if(confirm('Restore backup?')) addConsoleLine(`Restored ${backups[i].name}`, 'success'); }
-
-        // Utility functions
-        function generateUUID() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; const v=c==='x'?r:(r&0x3|0x8); return v.toString(16); }); }
-        
-        function startUptimeCounter() {
-            if(uptimeInterval) clearInterval(uptimeInterval);
-            uptimeInterval = setInterval(() => {
-                if(serverRunning && serverStartTime){
-                    const u = Math.floor((Date.now()-serverStartTime)/1000);
-                    document.getElementById('uptime').textContent = `${Math.floor(u/3600)}h ${Math.floor((u%3600)/60)}m ${u%60}s`;
-                }
-            },1000);
-        }
-        
-        function startRAMSimulation() {
-            if(ramInterval) clearInterval(ramInterval);
-            ramInterval = setInterval(() => {
-                if(serverRunning) document.getElementById('ramUsage').textContent = `${512 + players.length*20 + plugins.filter(p=>p.enabled).length*12} MB`;
-                else document.getElementById('ramUsage').textContent = '0 MB';
-            },2000);
-        }
-        
-        function startTPSSimulation() {
-            if(tpsInterval) clearInterval(tpsInterval);
-            tpsInterval = setInterval(() => {
-                if(serverRunning) document.getElementById('tps').textContent = (20 - players.length/150 + (Math.random()*0.2-0.1)).toFixed(1);
-                else document.getElementById('tps').textContent = '0.0';
-            },1000);
-        }
-
-        // Modal functions
-        function openGui() { document.getElementById('donutGuiModal').style.display = 'block'; }
-        function closeGui() { document.getElementById('donutGuiModal').style.display = 'none'; }
-        function openRtp() { document.getElementById('rtpModal').style.display = 'block'; randomTeleport(); }
-        function closeRtp() { document.getElementById('rtpModal').style.display = 'none'; }
-        function openOpMenu() { document.getElementById('opModal').style.display = 'block'; updateOpList(); }
-        function closeOpModal() { document.getElementById('opModal').style.display = 'none'; }
-        function updateOpList() { document.getElementById('opListContent').innerHTML = ops.map(o => `• ${o}`).join('<br>') || 'No OPs'; }
-        function addOp() { const n = document.getElementById('opPlayerName').value.trim(); if(n && !ops.includes(n)){ ops.push(n); saveData(); updateOpList(); addConsoleLine(`${n} is now OP!`,'success'); } }
-        function removeOp() { const n = document.getElementById('opPlayerName').value.trim(); const i = ops.indexOf(n); if(i!==-1){ ops.splice(i,1); saveData(); updateOpList(); addConsoleLine(`${n} is no longer OP`,'warning'); } }
-        function broadcastMsg() { const m = prompt('Broadcast message:'); if(m) addConsoleLine(`[Broadcast] ${m}`,'info'); }
-        function clearChat() { document.getElementById('console').innerHTML = '<div class="console-line info">[DonutSMP] Console cleared</div>'; }
+        function broadcastMsg() { const m = prompt('Broadcast:'); if(m) addConsoleLine(`[Broadcast] ${m}`,'info'); }
         function saveWorld() { addConsoleLine('Saving world...','info'); setTimeout(()=>addConsoleLine('World saved!','success'),500); }
-        function exportLogs() { addConsoleLine('Exporting logs...','info'); showNotification('Logs exported!','success'); }
+        function getServerInfo() { addConsoleLine(`Kyron SMP Info | IP: ${document.getElementById('serverIpDisplay').innerText} | Players: ${players.length}`, 'info'); }
 
-        // Event listeners
+        function addOp() { const n = document.getElementById('opPlayerName').value; if(n && !ops.includes(n)){ ops.push(n); saveData(); updateOpList(); addConsoleLine(`${n} is now OP!`,'success'); } }
+        function removeOp() { const n = document.getElementById('opPlayerName').value; const i = ops.indexOf(n); if(i!==-1){ ops.splice(i,1); saveData(); updateOpList(); addConsoleLine(`${n} is no longer OP`,'warning'); } }
+        function updateOpList() { document.getElementById('opListDisplay').innerHTML = `<strong>Current OPs:</strong><br>${ops.map(o=>`• ${o}`).join('<br>')}`; }
+
+        function openGui() { document.getElementById('kyronGuiModal').style.display = 'flex'; }
+        function closeGui() { document.getElementById('kyronGuiModal').style.display = 'none'; }
+        function openRtp() { document.getElementById('rtpModal').style.display = 'flex'; randomTeleport(); }
+        function closeRtp() { document.getElementById('rtpModal').style.display = 'none'; }
+        function openOpMenu() { document.getElementById('opModal').style.display = 'flex'; updateOpList(); }
+        function closeOpModal() { document.getElementById('opModal').style.display = 'none'; }
+
+        let uptimeInterval, ramInterval, tpsInterval;
+        function startUptimeCounter() { if(uptimeInterval) clearInterval(uptimeInterval); uptimeInterval = setInterval(() => { if(serverRunning && serverStartTime){ const u = Math.floor((Date.now()-serverStartTime)/1000); document.getElementById('uptime').textContent = `${Math.floor(u/3600)}h ${Math.floor((u%3600)/60)}m ${u%60}s`; } },1000); }
+        function startRAMSimulation() { if(ramInterval) clearInterval(ramInterval); ramInterval = setInterval(() => { if(serverRunning) document.getElementById('ramUsage').textContent = `${512 + players.length*20} MB`; else document.getElementById('ramUsage').textContent = '0 MB'; },2000); }
+        function startTPSSimulation() { if(tpsInterval) clearInterval(tpsInterval); tpsInterval = setInterval(() => { if(serverRunning) document.getElementById('tps').textContent = (20 - players.length/100).toFixed(1); else document.getElementById('tps').textContent = '0.0'; },1000); }
+
         function setupEventListeners() {
             document.getElementById('startServerBtn').onclick = startServer;
             document.getElementById('stopServerBtn').onclick = stopServer;
@@ -1009,47 +891,43 @@
             document.getElementById('sendCommandBtn').onclick = sendCommand;
             document.getElementById('uploadPluginBtn').onclick = uploadPlugin;
             document.getElementById('refreshPluginsBtn').onclick = loadPlugins;
-            document.getElementById('pluginMarketBtn').onclick = () => showNotification('Plugin market coming soon!','info');
             document.getElementById('createBackupBtn').onclick = createBackup;
-            document.getElementById('restoreBackupBtn').onclick = () => backups.length && restoreBackup(0);
             document.getElementById('broadcastBtn').onclick = broadcastMsg;
-            document.getElementById('clearChatBtn').onclick = clearChat;
             document.getElementById('saveWorldBtn').onclick = saveWorld;
-            document.getElementById('exportLogsBtn').onclick = exportLogs;
+            document.getElementById('getServerInfoBtn').onclick = getServerInfo;
             document.getElementById('addPlayerBtn').onclick = addPlayer;
             document.getElementById('openGuiBtn').onclick = openGui;
             document.getElementById('openRtpBtn').onclick = openRtp;
             document.getElementById('openOpMenuBtn').onclick = openOpMenu;
-            document.getElementById('rtpExecuteBtn').onclick = () => { randomTeleport(); };
-            document.getElementById('opAddBtn').onclick = addOp;
-            document.getElementById('opRemoveBtn').onclick = removeOp;
-            document.getElementById('opListBtn').onclick = updateOpList;
             document.getElementById('commandInput').addEventListener('keypress', e => e.key === 'Enter' && sendCommand());
-            document.getElementById('playerNameInput').addEventListener('keypress', e => e.key === 'Enter' && addPlayer());
         }
 
-        // Make global
         window.executeGuiAction = executeGuiAction;
         window.closeGui = closeGui;
         window.closeRtp = closeRtp;
         window.closeOpModal = closeOpModal;
         window.kickPlayer = kickPlayer;
-        window.opPlayer = opPlayer;
-        window.teleportToPlayer = teleportToPlayer;
-        window.togglePlugin = togglePlugin;
+        window.randomTeleport = randomTeleport;
+        window.addOp = addOp;
+        window.removeOp = removeOp;
         window.deletePlugin = deletePlugin;
-        window.restoreBackup = restoreBackup;
+        window.copyServerIp = copyServerIp;
+        window.getLocalIp = getLocalIp;
+        window.downloadBatFile = downloadBatFile;
+        window.downloadShFile = downloadShFile;
+        window.downloadProperties = downloadProperties;
+        window.copyProperties = copyProperties;
 
-        // Initialize
         function init() {
             loadData();
             setupEventListeners();
             loadPlugins();
             updatePlayersList();
             loadBackups();
-            addConsoleLine('🍩 DonutSMP Server Manager for Minecraft 1.21.11 READY!', 'success');
-            addConsoleLine('✨ 1.21.11 Features: Optimized trial chambers, performance fixes, new optimizations', 'info');
-            addConsoleLine('📝 Commands: /donut (GUI) | /rtp (Random TP) | /trialchambers', 'info');
+            getLocalIp();
+            addConsoleLine('⚔️ Kyron SMP Server Manager Ready!', 'success');
+            addConsoleLine('🎮 Server IP: ' + document.getElementById('serverIpDisplay').innerText, 'info');
+            addConsoleLine('📥 Download the server files above to start your actual Minecraft server!', 'info');
         }
 
         init();
